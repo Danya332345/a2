@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проект 3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #395143;
+            --secondary: #64748b;
+            --bg: #f8f5f2;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+   
+        .tree-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+        }
+
+        .tree-node {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tree-node:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .content-section {
+            display: none;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        h2 { color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+        
+        .term-box {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            margin: 1rem 0;
+        }
+
+         .subtitle {
+    color: var(--secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+        }   
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .tree-nav { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Научный стиль и его подстили в сфере IT</h1>
+    <p>Научный стиль и его подстили в сфере информационных систем и программирования</p>
+</header>
+
+<div class="container">
+    <div id="main-nav">
+    
+    <p style="text-align: center; color: var(--secondary); margin-bottom: 2rem;">
+        Актуальность темы исследования обусловлена стремительным развитием информационных технологий и необходимостью выработки единого коммуникационного пространства для специалистов в области программирования и системного администрирования. Научный стиль речи в сфере информационных систем выступает не только средством передачи знаний, но и инструментом формализации алгоритмических процессов.
+    </p>
+    
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('har-menu')">1. Характеристика научного стиля в IT-сфере</div>
+        <div class="tree-node" onclick="showSection('stil-menu')">2. Разделение на подстили</div>
+        <div class="tree-node" onclick="showSection('klaster-menu')">3. Классификация терминологии в программировании</div>
+        <div class="tree-node" onclick="showSection('osobeni')">4. Лексические и морфологические особенности</div>
+        <div class="tree-node" onclick="showSection('rolbl')">5. Роль стандартизации</div>
+    </div>
+</div>
+
+
+
+<div id="har-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад</span>
+    <h2>Характеристика научного стиля в IT-сфере </h2>
+    <div class="term-box">
+    ​Научный стиль в области информационных технологий (IT) представляет собой систему языковых средств, предназначенную для передачи технической информации, описания алгоритмов и документирования процессов разработки. Ключевыми параметрами этого стиля являются объективность изложения, отсутствие эмоциональной окраски и строгая логическая последовательность.
+     </div>
+    <p class="subtitle">​В текстах по программированию это проявляется в использовании безличных конструкций (например, «данные обрабатываются», «запрос выполняется») и преобладании существительных над глаголами для фиксации состояний системы.</p>
+</div>
+
+
+
+<div id="stil-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад</span>
+    <h2>Разделение на подстили</h2>
+    <p class="subtitle">Внутри профессиональной коммуникации IT-специалистов научный стиль функционирует в нескольких формах, каждая из которых имеет свои цели.</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('aka')">Академический (собственно-научный) подстиль</div>
+        <div class="tree-node" onclick="showSection('infa')">Информативно-технический подстиль</div>
+        <div class="tree-node" onclick="showSection('uche')">Учебно-научный подстиль</div>
+    </div>
+</div>
+
+
+<div id="aka" class="content-section">
+    <span class="back-btn" onclick="showSection('stil-menu')">← Назад</span>
+    <h2>Академический (собственно-научный) подстиль</h2>
+   <div class="term-box">
+    Применяется в теоретических работах, посвященных архитектуре ЭВМ или теории графов. Здесь важна полнота доказательств. Любое утверждение подкрепляется математической моделью или результатами тестирования производительности.
+</div>
+</div>
+
+
+<div id="infa" class="content-section">
+    <span class="back-btn" onclick="showSection('stil-menu')">← Назад</span>
+    <h2>Информативно-технический подстиль</h2>
+   <div class="term-box">
+    Используется при написании технической документации (технических заданий, спецификаций требований). Основное требование здесь — однозначность. Текст должен быть составлен так, чтобы у разработчика и заказчика не возникло разных трактовок функционала системы.
+</div>
+</div>
+
+
+<div id="uche" class="content-section">
+    <span class="back-btn" onclick="showSection('stil-menu')">← Назад</span>
+    <h2>Учебно-научный подстиль</h2>
+   <div class="term-box">
+    Характерен для руководств (Tutorials) и справочных материалов. Его задача — интерпретация сложных понятий (например, «полиморфизм» или «микросервисная архитектура») через упрощенные аналогии и пошаговые инструкции.
+</div>
+</div>
+
+
+
+<div id="klaster-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад</span>
+    <h2>Классификация терминологии в программировании</h2>
+    <p class="subtitle">Термин в IT — это слово или словосочетание, которое точно определяет объект, процесс или свойство внутри информационной системы. Вся совокупность терминов делится на три уровня:</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('obshe')">Общенаучные термины</div>
+        <div class="tree-node" onclick="showSection('chasto')">Частнонаучные термины</div>
+        <div class="tree-node" onclick="showSection('tehn')">Технологические (узкоспециальные) термины</div>
+    </div>
+</div>
+
+
+<div id="obshe" class="content-section">
+    <span class="back-btn" onclick="showSection('klaster-menu')">← Назад</span>
+    <h2>Общенаучные термины</h2>
+   <div class="term-box">
+    Эти лексемы формируют логический каркас любого исследования или проекта. Они понятны специалистам любой отрасли.
+    </div>
+    <p class="subtitle">Примеры: фактор, сегмент, модификация, интеграция, параметр, критерий.
+<br>​Применение: «Ключевым <b>параметром</b> эффективности алгоритма является время его выполнения».</p>
+</div>
+
+
+<div id="chasto" class="content-section">
+    <span class="back-btn" onclick="showSection('klaster-menu')">← Назад</span>
+    <h2>Частнонаучные термины</h2>
+   <div class="term-box">
+    Слова, общие для точных наук, таких как математика, дискретный анализ и кибернетика. Программирование базируется на этих дисциплинах, поэтому активно использует их аппарат.
+    </div>
+    <p class="subtitle">
+Примеры: массив, булева величина, рекурсия, индекс, оператор, константа.
+<br>​Применение: «Для обхода дерева используется <b>рекурсия</b> с выходом по условию достижения листа».</p>
+</div>
+
+
+<div id="tehn" class="content-section">
+    <span class="back-btn" onclick="showSection('klaster-menu')">← Назад</span>
+    <h2>Технологические (узкоспециальные) термины</h2>
+   <div class="term-box">
+    Слой лексики, возникший непосредственно в процессе развития вычислительной техники и языков программирования. Большая часть этих терминов — англицизмы, прошедшие процесс адаптации.
+    </div>
+    <p class="subtitle">Примеры: backend / frontend (внутренняя и внешняя части приложения), middleware (промежуточное программное обеспечение), docker-контейнер (изолированная среда выполнения), компиляция (преобразование исходного кода в машинный).
+<br>​Применение: «Приложение упаковано в <b>Docker-контейнер</b> для обеспечения идентичности сред разработки и продакшена».</p>
+</div>
+
+
+
+<div id="osobeni" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад</span>
+    <h2>Лексические и морфологические особенности</h2>
+    <p class="subtitle">Профессиональная речь программиста в рамках научного стиля обладает специфическими чертами:</p>
+    <div class="tree-nav">
+    <div class="tree-node" onclick="alert('Высокая плотность аббревиатур: использование сокращений сокращает время передачи информации. В одном предложении могут сочетаться аббревиатуры разных уровней: «Настройка CI/CD для API, работающего по протоколу HTTPS».')">
+    Высокая плотность аббревиатур
+    </div>
+    <div class="tree-node" onclick="alert('​Трансформация значений: обычные слова приобретают узкое значение. Например, слово «библиотека» в IT означает набор готовых функций, а «порт» — номерной идентификатор процесса в сети.')">
+    ​Трансформация значений    
+    </div>
+    <div class="tree-node" onclick="alert('Использование отглагольных существительных: вместо «программа вычисляет» в документации чаще встретится «процесс вычисления», что придает тексту большую статичность и формальную строгость.')">
+    Использование отглагольных существительных
+    </div>
+</div>
+</div>
+
+
+<div id="rolbl" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад</span>
+    <h2>Роль стандартизации</h2>
+    <div class="term-box">
+    Специалист в области информационных систем обязан придерживаться принятых стандартов (например, ГОСТ 19.xxx — Единая система программной документации или международный ISO/IEC). Использование единой терминологии позволяет избежать ошибок при интеграции различных модулей программы, созданных разными командами разработчиков. Правильное использование терминов технологического уровня обеспечивает профессиональное взаимопонимание в интернациональном сообществе.
+</div>
+</div>
+
+<script>
+    function showSection(id) {
+        document.getElementById('main-nav').style.display = 'none';
+ 
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function showHome() {
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById('main-nav').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
